@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # ------------------------------------
+  # 1. Database Infrastructure
+  # ------------------------------------
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: main-postgres-db
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ------------------------------------
+  # 2. Microservices
+  # ------------------------------------
+
+  # User Service
+  user-service:
+    build: { context: ./user }
+    container_name: user-service
+    ports: ["${USER_SERVICE_PORT}:${USER_SERVICE_PORT}"]
+    environment:
+      SERVER_PORT: ${USER_SERVICE_PORT}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/${USER_DB}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASS}
+    depends_on:
+      postgres-db: { condition: service_healthy }
+
+  # Security Service (Shares DB with User Service)
+  security-service:
+    build: { context: ./security }
+    container_name: security-service
+    ports: ["${SECURITY_SERVICE_PORT}:${SECURITY_SERVICE_PORT}"]
+    environment:
+      SERVER_PORT: ${SECURITY_SERVICE_PORT}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/${USER_DB}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASS}
+    depends_on:
+      postgres-db: { condition: service_healthy }
+
+  # Product Service
+  product-service:
+    build: { context: ./product }
+    container_name: product-service
+    ports: ["${PRODUCT_SERVICE_PORT}:${PRODUCT_SERVICE_PORT}"]
+    environment:
+      SERVER_PORT: ${PRODUCT_SERVICE_PORT}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/${PRODUCT_DB}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASS}
+    depends_on:
+      postgres-db: { condition: service_healthy }
+
+  # Shopping Cart Service
+  shopping-cart-service:
+    build: { context: ./shopping-cart }
+    container_name: shopping-cart-service
+    ports: ["${SHOPPING_CART_SERVICE_PORT}:${SHOPPING_CART_SERVICE_PORT}"]
+    environment:
+      SERVER_PORT: ${SHOPPING_CART_SERVICE_PORT}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/${SHOPPING_CART_DB}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASS}
+    depends_on:
+      postgres-db: { condition: service_healthy }
+
+volumes:
+  postgres_data:
