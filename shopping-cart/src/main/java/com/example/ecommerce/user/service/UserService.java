@@ -3,7 +3,6 @@ package com.example.ecommerce.user.service;
 import com.example.ecommerce.dto.request.UserUpdateRequestDto;
 import com.example.ecommerce.dto.response.UserResponseDto;
 import com.example.ecommerce.security.CustomUserDetails;
-import com.example.ecommerce.user.domain.Users;
 import com.example.ecommerce.user.mapper.UserMapper;
 import com.example.ecommerce.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

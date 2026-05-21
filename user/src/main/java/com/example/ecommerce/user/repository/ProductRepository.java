@@ -1,6 +1,5 @@
 package com.example.ecommerce.user.repository;
 
-import com.example.ecommerce.user.domain.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;

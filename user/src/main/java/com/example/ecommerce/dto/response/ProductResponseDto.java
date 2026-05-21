@@ -1,6 +1,5 @@
 package com.example.ecommerce.dto.response;
 
-import com.example.ecommerce.user.domain.ProductCategory;
 import lombok.Getter;
 import lombok.Setter;
 

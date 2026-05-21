@@ -3,7 +3,6 @@ package com.example.ecommerce.user.mapper;
 import com.example.ecommerce.dto.request.UserRequestDto;
 import com.example.ecommerce.dto.request.UserUpdateRequestDto;
 import com.example.ecommerce.dto.response.UserResponseDto;
-import com.example.ecommerce.user.domain.Users;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

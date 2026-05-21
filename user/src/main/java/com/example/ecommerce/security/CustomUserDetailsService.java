@@ -1,7 +1,6 @@
 package com.example.ecommerce.security;
 
 
-import com.example.ecommerce.user.domain.Users;
 import com.example.ecommerce.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;

@@ -2,8 +2,6 @@ package com.example.ecommerce.user.mapper;
 
 import com.example.ecommerce.dto.response.CartItemResponseDto;
 import com.example.ecommerce.dto.response.ShoppingCartResponseDto;
-import com.example.ecommerce.user.domain.CartItem;
-import com.example.ecommerce.user.domain.ShoppingCart;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;

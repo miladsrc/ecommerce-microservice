@@ -4,8 +4,6 @@ import com.example.ecommerce.dto.request.LoginRequestDto;
 import com.example.ecommerce.dto.request.RegisterRequestDto;
 import com.example.ecommerce.dto.response.AuthResponseDto;
 import com.example.ecommerce.security.JwtUtils;
-import com.example.ecommerce.user.domain.Users;
-import com.example.ecommerce.user.domain.UserRole;
 
 import com.example.ecommerce.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

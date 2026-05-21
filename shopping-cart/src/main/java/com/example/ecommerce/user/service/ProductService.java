@@ -3,8 +3,6 @@ package com.example.ecommerce.user.service;
 import com.example.ecommerce.dto.request.ProductRequestDto;
 import com.example.ecommerce.dto.request.ProductUpdateRequestDto;
 import com.example.ecommerce.dto.response.ProductResponseDto;
-import com.example.ecommerce.user.domain.Product;
-import com.example.ecommerce.user.domain.ProductCategory;
 import com.example.ecommerce.user.domain.search.ProductSpecification;
 import com.example.ecommerce.user.mapper.ProductMapper;
 import com.example.ecommerce.user.repository.ProductRepository;
@@ -13,8 +11,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor

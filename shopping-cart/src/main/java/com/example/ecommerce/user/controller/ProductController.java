@@ -3,7 +3,6 @@ package com.example.ecommerce.user.controller;
 import com.example.ecommerce.dto.request.ProductRequestDto;
 import com.example.ecommerce.dto.request.ProductUpdateRequestDto;
 import com.example.ecommerce.dto.response.ProductResponseDto;
-import com.example.ecommerce.user.domain.ProductCategory;
 import com.example.ecommerce.user.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -11,8 +10,6 @@ import org.springframework.data.domain.Pageable;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
