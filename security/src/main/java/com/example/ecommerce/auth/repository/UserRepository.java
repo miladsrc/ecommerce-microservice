@@ -1,7 +1,6 @@
 package com.example.ecommerce.auth.repository;
 
 
-import com.example.ecommerce.user.domain.Users;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

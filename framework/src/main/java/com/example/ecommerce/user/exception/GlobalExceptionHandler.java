@@ -1,6 +1,6 @@
-package com.example.ecommerce.exception;
+package com.example.ecommerce.user.exception;
 
-import com.example.ecommerce.exception.custom.ResourceNotFoundException;
+import com.example.ecommerce.user.exception.custom.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
