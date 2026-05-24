@@ -1,6 +1,6 @@
 package com.example.ecommerce.dto.request;
 
-import com.example.ecommerce.product.domain.UserRole;
+import com.example.ecommerce.user.domain.UserRole;
 import lombok.Getter;
 import lombok.Setter;
 

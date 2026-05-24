@@ -1,5 +1,8 @@
 package com.example.ecommerce.product.domain;
 
+import com.example.ecommerce.auth.domain.BaseEntity;
+import com.example.ecommerce.auth.domain.ProductCategory;
+import com.example.ecommerce.user.domain.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;

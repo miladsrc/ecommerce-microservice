@@ -1,7 +1,7 @@
 package com.example.ecommerce.product.domain.search;
 
-import com.example.ecommerce.product.domain.Product;
-import com.example.ecommerce.product.domain.ProductCategory;
+import com.example.ecommerce.auth.domain.Product;
+import com.example.ecommerce.auth.domain.ProductCategory;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.util.StringUtils;
 
