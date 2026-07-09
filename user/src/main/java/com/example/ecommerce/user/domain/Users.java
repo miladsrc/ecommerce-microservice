@@ -1,5 +1,6 @@
 package com.example.ecommerce.user.domain;
 
+import com.example.ecommerce.auth.domain.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -29,7 +30,7 @@ public class Users extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Builder.Default
-    private UserRole userRole = UserRole.ROLE_VISITOR;
+    private com.example.ecommerce.user.domain.UserRole userRole = UserRole.ROLE_VISITOR;
 
     @Column(unique = true, nullable = false)
     private String username;

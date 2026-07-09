@@ -1,0 +1,12 @@
+package com.example.ecommerce.auth.mapper;
+
+import com.example.ecommerce.dto.request.AddressRequestDto;
+import com.example.ecommerce.dto.response.AddressResponseDto;
+import org.mapstruct.Mapper;
+
+@Mapper(componentModel = "spring")
+public interface AddressMapper {
+
+    Address toEntity(AddressRequestDto request);
+    AddressResponseDto toResponse(Address address);
+}

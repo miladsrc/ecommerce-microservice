@@ -1,6 +1,5 @@
 package com.example.ecommerce.user.controller;
 
-import com.example.ecommerce.dto.request.UserRequestDto;
 import com.example.ecommerce.dto.request.UserUpdateRequestDto;
 import com.example.ecommerce.dto.response.UserResponseDto;
 import com.example.ecommerce.security.CustomUserDetails;

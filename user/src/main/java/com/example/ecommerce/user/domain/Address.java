@@ -1,6 +1,7 @@
 package com.example.ecommerce.user.domain;
 
 
+import com.example.ecommerce.auth.domain.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import lombok.Getter;

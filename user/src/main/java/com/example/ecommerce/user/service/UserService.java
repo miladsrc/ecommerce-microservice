@@ -3,9 +3,9 @@ package com.example.ecommerce.user.service;
 import com.example.ecommerce.dto.request.UserUpdateRequestDto;
 import com.example.ecommerce.dto.response.UserResponseDto;
 import com.example.ecommerce.security.CustomUserDetails;
-import com.example.ecommerce.user.domain.Users;
 import com.example.ecommerce.user.mapper.UserMapper;
 import com.example.ecommerce.user.repository.UserRepository;
+import com.example.ecommerce.user.domain.Users;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -19,7 +19,7 @@ public class UserService {
     private final UserMapper userMapper;
 
     public List<UserResponseDto> findAll(CustomUserDetails userDetails){
-       List<Users> userList = userRepository.findAll();
+       List<com.example.ecommerce.user.domain.Users> userList = userRepository.findAll();
        return userMapper.toResponseList(userList);
     }
 
@@ -29,7 +29,7 @@ public class UserService {
         boolean isOwner = userUpdateRequestDto.getId().equals(userDetails.getId());
 
         if (isOwner || isAdmin) {
-            Users user = userRepository.findById(userUpdateRequestDto.getId())
+            com.example.ecommerce.user.domain.Users user = userRepository.findById(userUpdateRequestDto.getId())
                     .orElseThrow(() -> new RuntimeException("user not found!"));
             userMapper.updateUser(userUpdateRequestDto, user);
             userRepository.save(user);
